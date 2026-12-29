@@ -303,7 +303,7 @@ pub fn decode_address(s: &str) -> Result<DecodedAddress, AddressDecodeError> {
     let (hrp, bytes) = decode(s)?;
 
     // Map HRP to network enum
-    let network = Network::try_from(hrp.as_str())?;
+    let network = Network::try_from(hrp.to_lowercase().as_str())?;
 
     // Validate minimum length for version + public key type + hash algorithm
     if bytes.len() < 3 {
